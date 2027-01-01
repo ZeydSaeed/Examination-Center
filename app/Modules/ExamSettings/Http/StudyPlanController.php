@@ -5,6 +5,7 @@ namespace App\Modules\ExamSettings\Http;
 use App\Models\User;
 use App\Modules\ExamSettings\Application\Actions\DeleteRecord;
 use App\Modules\ExamSettings\Application\Actions\SaveRecord;
+use App\Modules\ExamSettings\Contracts\StudyPlan;
 use App\Modules\ExamSettings\Models\Branch;
 use App\Modules\ExamSettings\Models\Specialty;
 use App\Modules\ExamSettings\Models\Subject;
@@ -14,8 +15,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * Branches, their specialties and the subjects, on one page. The plan is
- * small, so the page receives all of it and filters in the browser.
+ * Branches, their specialties and the subjects, on one page.
  */
 class StudyPlanController
 {
@@ -24,29 +24,9 @@ class StudyPlanController
         private readonly DeleteRecord $delete,
     ) {}
 
-    public function index(): Response
+    public function index(StudyPlan $plan): Response
     {
-        return Inertia::render('modules/exam-settings/pages/study-plan', [
-            'branches' => Branch::query()->orderBy('id')->get()
-                ->map(fn (Branch $branch): array => ['uuid' => $branch->uuid, 'name' => $branch->name])
-                ->all(),
-            'specialties' => Specialty::query()->with('branch')->orderBy('branch_id')->orderBy('id')->get()
-                ->map(fn (Specialty $specialty): array => [
-                    'uuid' => $specialty->uuid,
-                    'name' => $specialty->name,
-                    'branch' => $specialty->branch?->uuid,
-                    'covers_branch' => $specialty->covers_branch,
-                ])
-                ->all(),
-            'subjects' => Subject::query()->with('specialties')->orderByDesc('is_common')->orderBy('id')->get()
-                ->map(fn (Subject $subject): array => [
-                    'uuid' => $subject->uuid,
-                    'name' => $subject->name,
-                    'specialties' => $subject->specialties->pluck('uuid')->all(),
-                    'is_common' => $subject->is_common,
-                ])
-                ->all(),
-        ]);
+        return Inertia::render('modules/exam-settings/pages/study-plan', $plan->all());
     }
 
     public function storeBranch(SaveStudyPlanRequest $request, #[CurrentUser] User $user): RedirectResponse

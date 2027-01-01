@@ -1,7 +1,9 @@
 <?php
 
+use App\Modules\ExamSettings\Http\EnvelopeListController;
 use App\Modules\ExamSettings\Http\ListItemController;
 use App\Modules\ExamSettings\Http\StudyPlanController;
+use App\Modules\ExamSettings\Http\SubjectNumberController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,6 +16,7 @@ Route::middleware(['web', 'auth', 'verified', 'can:exam_settings.manage'])
     ->name('exam-settings.')
     ->group(function () {
         Route::get('study-plan', [StudyPlanController::class, 'index'])->name('study-plan');
+        Route::get('envelopes', EnvelopeListController::class)->name('envelopes');
 
         foreach (['branches' => 'Branch', 'specialties' => 'Specialty', 'subjects' => 'Subject'] as $path => $record) {
             $parameter = strtolower($record);
@@ -26,6 +29,10 @@ Route::middleware(['web', 'auth', 'verified', 'can:exam_settings.manage'])
                 ->whereUuid($parameter)
                 ->name("{$path}.destroy");
         }
+
+        Route::put('specialties/{specialty}/subjects/{subject}/number', SubjectNumberController::class)
+            ->whereUuid(['specialty', 'subject'])
+            ->name('numbers.update');
 
         Route::get('lists/{list}', [ListItemController::class, 'index'])->name('lists.index');
         Route::post('lists/{list}', [ListItemController::class, 'store'])->name('lists.store');

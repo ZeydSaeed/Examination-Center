@@ -21,22 +21,7 @@ import { useTranslations } from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 import RecordDialog from '../components/record-dialog';
 import RowActions from '../components/row-actions';
-
-type Branch = { uuid: string; name: string };
-type Specialty = {
-    uuid: string;
-    name: string;
-    branch: string;
-    /** Its subjects belong to every specialty of the branch. */
-    covers_branch: boolean;
-};
-type Subject = {
-    uuid: string;
-    name: string;
-    specialties: string[];
-    /** Belongs to every branch and specialty. */
-    is_common: boolean;
-};
+import type { Branch, Specialty, Subject } from '../lib/study-plan';
 
 /** Nothing chosen yet: the panels stay hidden. */
 const NONE = '';
@@ -57,7 +42,7 @@ function Filter({
     label: string;
     allLabel: string;
     value: string;
-    options: Branch[];
+    options: { uuid: string; name: string }[];
     onChange: (value: string) => void;
     placeholder?: string;
     disabled?: boolean;

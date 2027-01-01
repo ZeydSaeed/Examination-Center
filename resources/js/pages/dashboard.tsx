@@ -1,16 +1,26 @@
 import { Head } from '@inertiajs/react';
 import { useTranslations } from '@/hooks/use-translations';
+import SubjectNumbers from '@/modules/exam-settings/components/subject-numbers';
+import type { StudyPlan } from '@/modules/exam-settings/lib/study-plan';
 import { dashboard } from '@/routes';
 
-/** Empty on purpose: the application's own content goes here. */
-export default function Dashboard() {
+/** The subjects' numbers; empty for those who do not manage exam settings. */
+export default function Dashboard({
+    studyPlan,
+}: {
+    studyPlan: StudyPlan | null;
+}) {
     const { t } = useTranslations();
 
     return (
         <>
             <Head title={t('Dashboard')} />
-            {/* Names the page for assistive technology; nothing is shown. */}
             <h1 className="sr-only">{t('Dashboard')}</h1>
+            {studyPlan && (
+                <div className="p-4">
+                    <SubjectNumbers {...studyPlan} />
+                </div>
+            )}
         </>
     );
 }

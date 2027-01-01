@@ -149,3 +149,40 @@
         outline-offset: 2px;
     }
 }
+
+/* Printing a page that holds a print sheet: the sheet alone, on a landscape
+   A4 page, with its shaded cells. */
+@page sheet {
+    size: A4 landscape;
+    margin: 7mm;
+}
+
+@media print {
+    /* On the body, so nothing falls on a second page of another size. */
+    body:has([data-slot='print-sheet']) {
+        page: sheet;
+    }
+
+    body:has([data-slot='print-sheet']) [data-slot='sidebar-wrapper'] {
+        min-height: 0 !important;
+    }
+
+    body:has([data-slot='print-sheet'])
+        :is(
+            [data-slot='sidebar'],
+            [data-slot='sidebar-inset'] > header,
+            [data-sonner-toaster]
+        ) {
+        display: none !important;
+    }
+
+    body:has([data-slot='print-sheet']) [data-slot='sidebar-inset'] {
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    [data-slot='print-sheet'] {
+        print-color-adjust: exact;
+    }
+}

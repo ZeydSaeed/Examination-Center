@@ -2,6 +2,8 @@
 
 namespace App\Modules\ExamSettings;
 
+use App\Modules\ExamSettings\Application\Queries\StudyPlanQuery;
+use App\Modules\ExamSettings\Contracts\StudyPlan;
 use App\Modules\ExamSettings\Models\Branch;
 use App\Modules\ExamSettings\Models\ListItem;
 use App\Modules\ExamSettings\Models\Specialty;
@@ -15,6 +17,12 @@ use Illuminate\Support\ServiceProvider;
  */
 class ExamSettingsServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        // The module's public read API (Contracts).
+        $this->app->bind(StudyPlan::class, StudyPlanQuery::class);
+    }
+
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/Database/migrations');

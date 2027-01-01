@@ -441,5 +441,18 @@
     "Specialties of :name": "اختصاصات :name",
     "Subjects of :name": "مواد :name",
     "Shared by all branches and specialties": "مشتركة لكل الفروع والاختصاصات",
-    "For all branches and specialties": "مادة مشتركة لكل الفروع والاختصاصات"
+    "For all branches and specialties": "مادة مشتركة لكل الفروع والاختصاصات",
+    "Envelope summary": "خلاصة المغلفات",
+    "The official form, filled with the numbers entered on the dashboard.": "النموذج الرسمي معبأً بالأعداد المدخلة في لوحة التحكم.",
+    "Print": "طباعة",
+    "Some names of the form are not in the settings": "بعض أسماء النموذج غير موجودة في الإعدادات",
+    "Their cells stay empty until the names match: :names": "تبقى خاناتها فارغة حتى تتطابق الأسماء: :names",
+    "Choose a specialty": "اختر الاختصاص",
+    "No.": "ت",
+    "Subject name": "اسم المادة",
+    "Number": "العدد",
+    "Number of :name": "عدد :name",
+    "The number of :name was not saved.": "لم يُحفظ عدد :name.",
+    "Shared: one number for all shared subjects of the branch": "مشتركة: رقم واحد لكل المواد المشتركة في الفرع",
+    "A number of its own for this specialty": "رقم خاص بهذا الاختصاص"
 }

@@ -4,11 +4,13 @@ import {
     Bell,
     ClipboardList,
     LayoutGrid,
+    Table,
     Users,
 } from 'lucide-react';
 import { dashboard } from '@/routes';
 import { reports } from '@/routes/admin';
 import { index as usersIndex } from '@/routes/admin/users';
+import { envelopes } from '@/routes/exam-settings';
 import { index as notificationsIndex } from '@/routes/notifications';
 // The named route, not the controller its pages use: a shared module moves
 // whole into the bundle every page loads.
@@ -26,6 +28,12 @@ export function useMainNavigation(): NavItem[] {
 
     const items: (NavItem & { permission?: string })[] = [
         { title: 'Dashboard', href: dashboard(), icon: LayoutGrid },
+        {
+            title: 'Envelope summary',
+            href: envelopes(),
+            icon: Table,
+            permission: 'exam_settings.manage',
+        },
         { title: 'Notifications', href: notificationsIndex(), icon: Bell },
         // Everyone may ask for something (Requests module, ADR-0033).
         {
