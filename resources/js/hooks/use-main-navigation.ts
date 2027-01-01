@@ -6,11 +6,13 @@ import {
     LayoutGrid,
     Users,
 } from 'lucide-react';
-import RequestController from '@/actions/App/Modules/Requests/Http/RequestController';
 import { dashboard } from '@/routes';
 import { reports } from '@/routes/admin';
 import { index as usersIndex } from '@/routes/admin/users';
 import { index as notificationsIndex } from '@/routes/notifications';
+// The named route, not the controller its pages use: a shared module moves
+// whole into the bundle every page loads.
+import { index as requestsIndex } from '@/routes/requests';
 import type { NavItem } from '@/types';
 
 /**
@@ -28,7 +30,7 @@ export function useMainNavigation(): NavItem[] {
         // Everyone may ask for something (Requests module, ADR-0033).
         {
             title: 'Requests',
-            href: RequestController.index(),
+            href: requestsIndex(),
             icon: ClipboardList,
         },
         {
