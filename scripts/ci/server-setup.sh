@@ -63,12 +63,14 @@ if ! apt-cache show "php$PHP-fpm" > /dev/null 2>&1; then
     retry sudo add-apt-repository -y ppa:ondrej/php > /dev/null
     retry sudo apt-get update -qq
 fi
-apt-cache policy "php$PHP-fpm" | head -3
+# awk and grep without -q read to the end: a reader that stops early kills
+# the writer with SIGPIPE, which pipefail turns into a failure.
+apt-cache policy "php$PHP-fpm" | awk 'NR <= 3'
 sudo apt-get install -y -qq --no-install-recommends nginx "php$PHP-fpm" \
     "php$PHP-cli" "php$PHP-sqlite3" "php$PHP-mbstring" "php$PHP-xml" \
     "php$PHP-intl" "php$PHP-curl" "php$PHP-bcmath" "php$PHP-zip"
 PHP_CLI=/usr/bin/php$PHP
-"$PHP_CLI" -m | grep -qi pdo_sqlite
+"$PHP_CLI" -m | grep -i pdo_sqlite > /dev/null
 
 # PostgreSQL 18 (and PgBouncer) from the PostgreSQL project's packages.
 if [ "$APP_DB" = "pgsql" ]; then
