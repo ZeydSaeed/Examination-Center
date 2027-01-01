@@ -17,6 +17,8 @@
 # ZAP posts the sign-in and reset forms; Laravel answers with a redirect
 # whose page (Symfony's) carries only the target address, nothing else.
 10044	INFO	(Big Redirect Detected (Potential Sensitive Information Leak))
+# Informational: ZAP recognised the sign-in form's own request (POST /login).
+10111	INFO	(Authentication Request Identified)
 # Informational: ZAP found the session cookie (HttpOnly, Secure, __Host-).
 10112	INFO	(Session Management Response Identified)
 # Informational: guest pages are no-cache, private; signed-in pages are

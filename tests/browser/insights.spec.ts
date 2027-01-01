@@ -64,6 +64,45 @@ test.describe('notifications', () => {
     });
 });
 
+test.describe('reduced motion', () => {
+    // A transition no one asked for held the sidebar's old text colour in
+    // WebKit after moving between pages: unreadable on the new background.
+    test('moving between pages starts no transition in the sidebar', async ({
+        page,
+    }) => {
+        await open(page, 'en', '/dashboard');
+        await page.evaluate(() => {
+            document.addEventListener(
+                'transitionrun',
+                (event) => {
+                    const element = event.target as Element;
+
+                    if (element.closest('[data-slot="sidebar"]')) {
+                        document.body.dataset.transitions = `${document.body.dataset.transitions ?? ''}${element.tagName} ${event.propertyName}; `;
+                    }
+                },
+                true,
+            );
+        });
+
+        await page.locator('[data-test="notifications-link"]').click();
+        await page.waitForURL('**/notifications');
+        await expect(
+            page.locator('[data-slot="sidebar"] a[data-active="true"]'),
+        ).toHaveAttribute('href', /notifications$/);
+        // Events of a transition arrive with the next frames.
+        await page.evaluate(
+            () =>
+                new Promise((done) =>
+                    requestAnimationFrame(() => requestAnimationFrame(done)),
+                ),
+        );
+        expect(
+            await page.evaluate(() => document.body.dataset.transitions ?? ''),
+        ).toBe('');
+    });
+});
+
 for (const locale of ['ar', 'en']) {
     test.describe(`reports (${locale})`, () => {
         test('the chart answers keyboard and hover, has a table, and reads from the reading side', async ({

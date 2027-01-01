@@ -134,7 +134,11 @@
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             scroll-behavior: auto !important;
-            transition-duration: 0.01ms !important;
+            /* Exactly zero: any longer and every element, whose default is
+               transition-property: all, starts a transition it never asked
+               for, and WebKit can keep the old text colour meanwhile. */
+            transition-delay: 0s !important;
+            transition-duration: 0s !important;
         }
     }
 }
