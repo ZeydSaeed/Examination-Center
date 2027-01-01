@@ -1,0 +1,60 @@
+{
+    "version": 1,
+    "colors": {
+        "primary": {
+            "hex": "#523D35",
+            "name": "Brown"
+        },
+        "secondary": {
+            "hex": "#959D90",
+            "name": "Sage"
+        },
+        "accent": {
+            "hex": "#BBA58F",
+            "name": "Tan"
+        },
+        "neutral": {
+            "hex": "#EFEFE9",
+            "name": "Off white"
+        },
+        "success": {
+            "hex": null
+        },
+        "warning": {
+            "hex": null
+        },
+        "danger": {
+            "hex": null
+        },
+        "info": {
+            "hex": null
+        }
+    },
+    "extra": {
+        "forest": {
+            "hex": "#223030",
+            "name": "Forest"
+        },
+        "beige": {
+            "hex": "#E8D9CD",
+            "name": "Beige"
+        }
+    },
+    "roles": {
+        "light": {
+            "background": "neutral-100",
+            "secondary": "secondary-400",
+            "accent": "beige-200",
+            "brand-surface": "forest-900",
+            "brand-surface-border": "forest-800"
+        },
+        "dark": {
+            "secondary": "neutral-900",
+            "accent": "neutral-900",
+            "brand-surface": "forest-900",
+            "brand-surface-border": "forest-800",
+            "highlight": "accent-400"
+        }
+    },
+    "gradients": []
+}

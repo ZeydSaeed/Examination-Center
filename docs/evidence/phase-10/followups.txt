@@ -1,0 +1,213 @@
+Phase 10 follow-ups (owner's approval 2026-11-14: all five items, except what
+cannot be done; never touch External_Link, locally or on its server)
+=========================================================================
+
+Batch A: documents and reflow (items 1 and 2)
+----------------------------------------------
+
+Item 2, reflow
+- tests/browser/reflow.spec.ts: every page (3 guest, 12 signed in) at 320
+  CSS px in Arabic and English; fails on any visible element outside the
+  screen that cannot be scrolled to (pages.spec.ts only checked page-level
+  sideways scrolling, which a clipped element does not cause).
+- Before the fix (Chromium): 2 failed, 28 passed: /admin/users and
+  /requests in Arabic, "div -6..304 | button -6..22", the pagination.
+- Fix: TablePagination's page size and page buttons are two groups that
+  wrap (flex-wrap); after it: 30/30.
+
+Found by the same batch's full run: WCAG 2.5.3 (label in name)
+- axe flagged the users table's "details" buttons at tablet width in
+  Arabic (label-content-name-mismatch): visible "التفاصيل", accessible name
+  "تفاصيل Person 01", which does not contain the visible word, so speech
+  input by that word fails. It failed the same way with the old pagination
+  (checked by putting it back), so the pagination change did not cause it;
+  why axe reports it only now and only at tablet width was not determined.
+  Fix: the Arabic name now starts with the visible word ("التفاصيل:
+  :name"). Every other "<word> :name" label checked: the visible word is in
+  each.
+
+Item 1, documents corrected
+- docs/architecture/README.md: status as of Phase 9; the platform's folders
+  as they are; the Planned list replaced by where each concern is decided
+  and described.
+- docs/standards/security.md: files, supply chain, DAST and security
+  alerts as implemented; Planned now only what is not (passkey audit
+  records, authenticated active DAST, removing style-src 'unsafe-inline').
+- docs/standards/database.md: lock_version implemented (Requests).
+- docs/operations/capacity.md: the Phase 3 throughput replaced by the
+  corrected Phase 9 measurement, with the reason.
+
+Gates
+- composer ci:check: 315 passed, 38 skipped; PHPStan 0; deptrac 0.
+- Bundle base 184.3 kB.
+- reflow, data, requests and pages specs: Chromium 236 + 2 failed, Firefox
+  236 + 2, WebKit 235 + 3 before the label fix (the 2 were the label; WebKit's
+  third was a screenshot timeout); after it, the affected tests (pages
+  /admin/users and /settings/security in every variant, reflow, users
+  table): 78/78 in each engine. The full matrix runs in CI.
+
+Batch B: recovery and monitoring, rehearsed in CI (items 3 and part of 5)
+-------------------------------------------------------------------------
+
+Why in CI: the local PostgreSQL server also holds other projects'
+databases (one of them a copy of a production system), so nothing
+cluster-wide (WAL archiving, restarts) is done on it; and creating the
+local drill database needs the server's superuser, which this session
+does not hold. A disposable GitHub runner is a separate machine with its
+own servers and nothing to harm.
+
+operations.yml, on every push (runs on commit fab7b1c and its fixes):
+- restore-drill: migrations; DrillSeeder (300 requests made through the
+  module's actions, 100 files, audit records, outbox, notifications);
+  outbox relay and queue worked; audit chain verified; encrypted backup
+  with three fresh age key pairs; platform:restore-drill onto a second
+  PostgreSQL 18 server (port 5433, RESTORE_DB_HOST/PORT, new). Result:
+    Restore drill passed: restore 0.3 s, total 0.3 s, backup age 0 h.
+    ok  artifact checksums match the manifest
+    ok  database restored (0.3 s)
+    ok  row counts match in 19 tables
+    ok  audit chain intact up to the manifest head
+    ok  100 stored files restored with matching SHA-256
+    ok  secrets decrypt with their own key
+- pitr (scripts/ci/pitr-rehearsal.sh): base backup, 500 rows after it,
+  target time, every row deleted, recovery of a fresh server to the
+  target: "PITR rehearsal PASSED: recovered to <target> in 1 s, 1500 rows,
+  the deletion undone", in every run of the batch.
+- alert-rules: promtool check rules; promtool test rules (six cases:
+  RequestsWaitingLong fires after its hour and never on 0;
+  MetricsSourceFailing after 5 min; QueueStalled after 600 s + 5 min;
+  AuditChainBroken and OutboxMessagesDead at once); a real Prometheus
+  3.5.0 loaded 21 alerts without error and scraped the application.
+
+Defects found on the way (in the new workflow, not the application)
+- The first scrape query reached Prometheus before it answered.
+- The runner image's PostgreSQL packages cannot be upgraded to the 18
+  client (postgresql-common and libpq-dev both ship pg_config): the drill
+  runs pg_dump and pg_restore from the pinned postgres:18.2 image.
+- AUDIT_HMAC_KEY was not set on the runner: the audit trail refused to
+  write, as designed; a fresh key per run.
+- The workflow looked for "PASSED"; the drill prints "Restore drill
+  passed".
+Images run by CI scripts are now pinned by digest too (CiWorkflowsTest).
+
+Batch F: what can be automated of the manual checks (item 4)
+-------------------------------------------------------------
+
+tests/browser/assistive.spec.ts
+- Keyboard only, Arabic and English, seven main pages, three engines:
+  Tab from the top until focus leaves the page; every stop must show a
+  focus indicator (outline or ring) and focus must never be trapped.
+  Passed everywhere, nothing to fix.
+- Windows high contrast (forced colors, emulated in Chromium): before the
+  fix, focus was invisible on nearly every control of every page (buttons,
+  links, fields, table controls): their rings are box-shadows, which forced
+  colors removes, and outline-none hides the outline. Fix (resources/css/
+  app.css): an unlayered rule draws a 2 px Highlight outline on
+  :focus-visible in forced colors only. After it: 21/21 in Chromium; Firefox
+  and WebKit 14/14 (the forced-colors cases run in Chromium only).
+- A first version clicked (1, 1) to start from the top; in Arabic that
+  point is the end of the page and Firefox starts tabbing there (3 stops,
+  "nothing to tab to"). The test now starts from the document's top.
+
+docs/design-system/manual-tests.md: keyboard, reflow and high contrast
+rows say what is automated and what still needs a person. Still NOT
+TESTED and needing a person: screen readers (NVDA, VoiceOver), speech
+input, real phones and tablets, real Safari, real Windows contrast themes
+and chart columns in them.
+
+Batch D: load on a Linux server, direct and through PgBouncer (part of item 5)
+-------------------------------------------------------------------------------
+
+operations.yml job "load" (run 43570998096, commit f22e397): the release
+built and deployed with the real scripts on an ubuntu-latest runner (4
+vCPU) prepared by server-setup.sh with PostgreSQL 18 (APP_DB=pgsql), PHP-
+FPM 8.5 static 16 workers, Nginx over HTTPS; 300 synthetic users, 20,000
+audit records, 10,000 requests (PerformanceSeeder, RequestsPerformanceSeeder);
+k6 2.2.0 in the pinned image on the same runner. One run each; thresholds
+off, the error rate reported.
+
+| Scenario (VUs)              | Set-up    | Requests | req/s | Non-200 | Checks    | p50 / p95     | app p50 | db p50 / p95  |
+| --------------------------- | --------- | -------- | ----- | ------- | --------- | ------------- | ------- | ------------- |
+| baseline (30 visitors + 20) | direct    | 3,099    | 17.7  | 1.87 %  | 5980/6038 | 8 / 27 ms     | 8 ms    | 0 / 14 ms     |
+| baseline (30 visitors + 20) | pgbouncer | 3,126    | 18.0  | 2.43 %  | 6016/6092 | 7 / 18 ms     | 6 ms    | 0 / 6 ms      |
+| requests (20 + 5 approvers) | direct    | 1,580    | 9.0   | 0.00 %  | 1742/1742 | 25 / 33 ms    | 12 ms   | 12 / 15 ms    |
+| requests (20 + 5 approvers) | pgbouncer | 1,593    | 9.1   | 0.44 %  | 1742/1742 | 17 / 21 ms    | 11 ms   | 6 / 7 ms      |
+
+(db p50 0 ms in baseline: most of its requests are the guest pages, which
+read nothing from the database.)
+
+Reading
+- Every non-200 answer was 429 from Nginx's per-client limit (zone
+  template_requests, 20 r/s, burst 40; error.log "limiting requests"):
+  all virtual users share one address here. On the server the limit
+  works; the failures are not errors of the application.
+- PgBouncer halves database time per request (12 to 6 ms p50 in the
+  requests scenario) and cuts its latency p50 from 25 to 17 ms; throughput
+  is set by the scenarios' think time, so it does not change.
+- The same scenarios on the Windows laptop (Phase 9) took p50 989 ms and
+  5.83 s: the laptop's connection set-up and shared CPU, not the
+  application. These Linux figures are still one runner with the load
+  generator on it: a comparison of set-ups, not a capacity.
+
+Defects found on the way (in the measurement, not the application)
+- The PostgreSQL 18 server could not be installed over the runner's
+  libpq-dev (the pg_config conflict): libpq-dev is removed first.
+- The k6 container could not write its summary (folder permissions).
+- The scripts' 1 % failure threshold stopped the run at the 429s; CI now
+  measures to the end and reports the rate.
+
+Batch E: an active ZAP scan, signed in (part of item 5)
+-------------------------------------------------------
+
+operations.yml job "zap-signed-in" (scripts/ci/zap-signed-in.sh): the
+release on a CI runner from the deploy/ templates; an administrator with
+an authenticator secret (PerformanceSeeder); sign-in with password and
+TOTP; ZAP 2.17.0 (pinned) zap-full-scan with the session on every request
+(replacer), the AJAX spider (a real browser: the Inertia pages' links are
+in page data), the sign-out address excluded, the active scan capped at 20
+minutes and paced under Nginx's per-client limit. Fails on any High alert.
+
+Runs
+- 5841cf4: the classic spider reached only /dashboard (links rendered by
+  JavaScript): the job failed on its own coverage check ("the session did
+  not hold"); fixed with the AJAX spider.
+- 0bf773c: 18 signed-in paths reached; 1 High: "SQL Injection (High,
+  Medium confidence)" on /requests; ZAP's parameter and payload were not
+  printed then.
+- Investigation: every parameter of the list is checked against its list
+  of allowed values or bound (search: LIKE with a bound pattern and
+  ESCAPE; sort and filters: allow-lists; paging: integers). A new test,
+  tests/Feature/Requests/RequestsTableInjectionTest.php, sends 9 classic
+  payloads in the search and 7 in sort, direction, filters and paging:
+  17/17 on SQLite and PostgreSQL, each treated as data (no extra rows, no
+  error). The scan now prints the parameter, attack and evidence of any
+  High alert.
+- 4cd3a18: 20 signed-in paths reached (/admin/reports, /admin/users,
+  /admin/users/invite, /dashboard, /notifications, /requests,
+  /requests/new, /settings/appearance, /settings/documents,
+  /settings/profile); 0 High alerts. The SQL injection alert did not come
+  back. Verdict: a likely false positive (ZAP infers boolean or timing
+  differences; different search texts give different rows), not proven,
+  since its evidence of the first run was not kept; the tests and the code
+  show no injection path.
+
+Alerts of the signed-in scan (all below High), with what they mean
+- 10055 CSP style-src unsafe-inline: the accepted residual risk (ADR-0016).
+- 10010 Cookie no HttpOnly: XSRF-TOKEN, read by the page by design.
+- 10044 Big redirect, 10015/10049 cache directives, 10109, 10112, 120000:
+  as classified in .zap/rules.tsv for the baseline scan.
+- 10024 Information in URL, new signed in: /admin/users?user=1, the user
+  table's side panel keeps the person's internal id in the address. Low
+  risk (an administrator's own page), but it departs from the template's
+  rule that internal ids stay out of URLs (Requests use UUIDs). Proposed:
+  the panel addresses people by a UUID. Not changed in this batch.
+
+Not done, and why
+- Real manual checks (screen readers, speech input, real devices, real
+  Safari, Windows contrast themes): need a person.
+- Anything on the owner's servers: forbidden (External_Link's server must
+  never be touched); every "target host" item above ran on disposable CI
+  runners instead. Alertmanager receivers and host exporters need a real
+  host and its alert destinations.
+- pgBackRest and object storage: need a real host and a bucket; the PITR
+  mechanism is rehearsed with PostgreSQL's own tools.
