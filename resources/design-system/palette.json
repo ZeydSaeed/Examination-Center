@@ -38,6 +38,14 @@
         "beige": {
             "hex": "#E8D9CD",
             "name": "Beige"
+        },
+        "lilac": {
+            "hex": "#9B7FC7",
+            "name": "Lilac"
+        },
+        "aqua": {
+            "hex": "#3FA9A5",
+            "name": "Aqua"
         }
     },
     "roles": {
@@ -46,14 +54,26 @@
             "secondary": "secondary-400",
             "accent": "beige-200",
             "brand-surface": "forest-900",
-            "brand-surface-border": "forest-800"
+            "brand-surface-border": "forest-800",
+            "category-1": "info-100",
+            "category-2": "warning-100",
+            "category-3": "success-100",
+            "category-4": "lilac-100",
+            "category-5": "danger-100",
+            "category-6": "aqua-100"
         },
         "dark": {
             "secondary": "neutral-900",
             "accent": "neutral-900",
             "brand-surface": "forest-900",
             "brand-surface-border": "forest-800",
-            "highlight": "accent-400"
+            "highlight": "accent-400",
+            "category-1": "info-900",
+            "category-2": "warning-900",
+            "category-3": "success-900",
+            "category-4": "lilac-900",
+            "category-5": "danger-900",
+            "category-6": "aqua-900"
         }
     },
     "gradients": []

@@ -133,4 +133,30 @@
     --palette-beige-800: oklch(0.37 0.016 61.2);
     --palette-beige-900: oklch(0.28 0.015 61.2);
     --palette-beige-950: oklch(0.2 0.014 61.2);
+    /* lilac Lilac: supplied #9B7FC7 */
+    --palette-lilac-base: oklch(0.651 0.109 301.3);
+    --palette-lilac-50: oklch(0.98 0.011 301.3);
+    --palette-lilac-100: oklch(0.955 0.025 301.3);
+    --palette-lilac-200: oklch(0.905 0.054 301.3);
+    --palette-lilac-300: oklch(0.83 0.07 301.3);
+    --palette-lilac-400: oklch(0.72 0.094 301.3);
+    --palette-lilac-500: oklch(0.651 0.109 301.3);
+    --palette-lilac-600: oklch(0.53 0.097 301.3);
+    --palette-lilac-700: oklch(0.45 0.089 301.3);
+    --palette-lilac-800: oklch(0.37 0.082 301.3);
+    --palette-lilac-900: oklch(0.28 0.073 301.3);
+    --palette-lilac-950: oklch(0.2 0.065 301.3);
+    /* aqua Aqua: supplied #3FA9A5 */
+    --palette-aqua-base: oklch(0.674 0.096 191.6);
+    --palette-aqua-50: oklch(0.98 0.028 191.6);
+    --palette-aqua-100: oklch(0.955 0.039 191.6);
+    --palette-aqua-200: oklch(0.905 0.049 191.6);
+    --palette-aqua-300: oklch(0.83 0.064 191.6);
+    --palette-aqua-400: oklch(0.674 0.096 191.6);
+    --palette-aqua-500: oklch(0.62 0.092 191.6);
+    --palette-aqua-600: oklch(0.53 0.084 191.6);
+    --palette-aqua-700: oklch(0.45 0.077 191.6);
+    --palette-aqua-800: oklch(0.37 0.064 191.6);
+    --palette-aqua-900: oklch(0.28 0.048 191.6);
+    --palette-aqua-950: oklch(0.2 0.034 191.6);
 }

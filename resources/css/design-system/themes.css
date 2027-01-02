@@ -45,6 +45,12 @@
     --chart-3: var(--palette-accent-600);
     --chart-4: var(--palette-success-600);
     --chart-5: var(--palette-danger-600);
+    --category-1: var(--palette-info-100);
+    --category-2: var(--palette-warning-100);
+    --category-3: var(--palette-success-100);
+    --category-4: var(--palette-lilac-100);
+    --category-5: var(--palette-danger-100);
+    --category-6: var(--palette-aqua-100);
 }
 
 .dark {
@@ -92,4 +98,10 @@
     --chart-3: var(--palette-accent-400);
     --chart-4: var(--palette-success-400);
     --chart-5: var(--palette-danger-400);
+    --category-1: var(--palette-info-900);
+    --category-2: var(--palette-warning-900);
+    --category-3: var(--palette-success-900);
+    --category-4: var(--palette-lilac-900);
+    --category-5: var(--palette-danger-900);
+    --category-6: var(--palette-aqua-900);
 }

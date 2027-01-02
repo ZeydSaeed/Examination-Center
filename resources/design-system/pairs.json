@@ -260,5 +260,65 @@
         "fg": "link-underline",
         "bg": "background",
         "min": 3
+    },
+    {
+        "fg": "card-foreground",
+        "bg": "category-1",
+        "min": 4.5
+    },
+    {
+        "fg": "muted-foreground",
+        "bg": "category-1",
+        "min": 4.5
+    },
+    {
+        "fg": "card-foreground",
+        "bg": "category-2",
+        "min": 4.5
+    },
+    {
+        "fg": "muted-foreground",
+        "bg": "category-2",
+        "min": 4.5
+    },
+    {
+        "fg": "card-foreground",
+        "bg": "category-3",
+        "min": 4.5
+    },
+    {
+        "fg": "muted-foreground",
+        "bg": "category-3",
+        "min": 4.5
+    },
+    {
+        "fg": "card-foreground",
+        "bg": "category-4",
+        "min": 4.5
+    },
+    {
+        "fg": "muted-foreground",
+        "bg": "category-4",
+        "min": 4.5
+    },
+    {
+        "fg": "card-foreground",
+        "bg": "category-5",
+        "min": 4.5
+    },
+    {
+        "fg": "muted-foreground",
+        "bg": "category-5",
+        "min": 4.5
+    },
+    {
+        "fg": "card-foreground",
+        "bg": "category-6",
+        "min": 4.5
+    },
+    {
+        "fg": "muted-foreground",
+        "bg": "category-6",
+        "min": 4.5
     }
 ]

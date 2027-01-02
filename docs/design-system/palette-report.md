@@ -18,6 +18,10 @@ Standard: docs/standards/COLOR-DESIGN-SYSTEM.md.
   - White text on it 13.67:1, black text 1.54:1; as text on the light background 12.92:1, on the dark background 1.32:1.
 - **beige** (Beige): #E8D9CD = oklch(0.894 0.023 61.2); light, neutral, grey, warm; anchor step 200.
   - White text on it 1.38:1, black text 15.23:1; as text on the light background 1.30:1, on the dark background 13.12:1.
+- **lilac** (Lilac): #9B7FC7 = oklch(0.651 0.109 301.3); mid, vivid, purple, cool; anchor step 500.
+  - White text on it 3.35:1, black text 6.27:1; as text on the light background 3.17:1, on the dark background 5.40:1.
+- **aqua** (Aqua): #3FA9A5 = oklch(0.674 0.096 191.6); mid, vivid, teal, cool; anchor step 400.
+  - White text on it 2.82:1, black text 7.44:1; as text on the light background 2.67:1, on the dark background 6.41:1.
 
 ## Derived families
 
@@ -46,6 +50,8 @@ Standard: docs/standards/COLOR-DESIGN-SYSTEM.md.
 - info-100: chroma reduced by 0.022 to fit sRGB.
 - info-900: chroma reduced by 0.022 to fit sRGB.
 - info-950: chroma reduced by 0.029 to fit sRGB.
+- lilac-50: chroma reduced by 0.027 to fit sRGB.
+- aqua-950: chroma reduced by 0.023 to fit sRGB.
 
 ## Problems
 
@@ -97,6 +103,12 @@ Standard: docs/standards/COLOR-DESIGN-SYSTEM.md.
 - `chart-3`: accent-600 = oklch(0.53 0.034 67.1)
 - `chart-4`: success-600 = oklch(0.53 0.128 150)
 - `chart-5`: danger-600 = oklch(0.53 0.174 27)
+- `category-1`: info-100 = oklch(0.955 0.025 235). Set in palette.json "roles".
+- `category-2`: warning-100 = oklch(0.955 0.041 80). Set in palette.json "roles".
+- `category-3`: success-100 = oklch(0.955 0.055 150). Set in palette.json "roles".
+- `category-4`: lilac-100 = oklch(0.955 0.025 301.3). Set in palette.json "roles".
+- `category-5`: danger-100 = oklch(0.955 0.022 27). Set in palette.json "roles".
+- `category-6`: aqua-100 = oklch(0.955 0.039 191.6). Set in palette.json "roles".
 
 ### Declared pairs: light
 
@@ -152,6 +164,18 @@ Standard: docs/standards/COLOR-DESIGN-SYSTEM.md.
 - PASS 16.84:1 (min 4.5) table-head-foreground on table-head over card
 - PASS 14.99:1 (min 4.5) foreground on table-row-selected over card
 - PASS 3.15:1 (min 3) link-underline on background
+- PASS 15.94:1 (min 4.5) card-foreground on category-1
+- PASS 6.54:1 (min 4.5) muted-foreground on category-1
+- PASS 15.84:1 (min 4.5) card-foreground on category-2
+- PASS 6.50:1 (min 4.5) muted-foreground on category-2
+- PASS 16.17:1 (min 4.5) card-foreground on category-3
+- PASS 6.64:1 (min 4.5) muted-foreground on category-3
+- PASS 15.77:1 (min 4.5) card-foreground on category-4
+- PASS 6.48:1 (min 4.5) muted-foreground on category-4
+- PASS 15.76:1 (min 4.5) card-foreground on category-5
+- PASS 6.47:1 (min 4.5) muted-foreground on category-5
+- PASS 16.09:1 (min 4.5) card-foreground on category-6
+- PASS 6.61:1 (min 4.5) muted-foreground on category-6
 
 ## Roles: dark
 
@@ -199,6 +223,12 @@ Standard: docs/standards/COLOR-DESIGN-SYSTEM.md.
 - `chart-3`: accent-400 = oklch(0.735 0.04 67.1)
 - `chart-4`: success-400 = oklch(0.72 0.115 150)
 - `chart-5`: danger-400 = oklch(0.72 0.156 27)
+- `category-1`: info-900 = oklch(0.28 0.06 235). Set in palette.json "roles".
+- `category-2`: warning-900 = oklch(0.28 0.058 80). Set in palette.json "roles".
+- `category-3`: success-900 = oklch(0.28 0.077 150). Set in palette.json "roles".
+- `category-4`: lilac-900 = oklch(0.28 0.073 301.3). Set in palette.json "roles".
+- `category-5`: danger-900 = oklch(0.28 0.114 27). Set in palette.json "roles".
+- `category-6`: aqua-900 = oklch(0.28 0.048 191.6). Set in palette.json "roles".
 
 ### Declared pairs: dark
 
@@ -254,6 +284,18 @@ Standard: docs/standards/COLOR-DESIGN-SYSTEM.md.
 - PASS 14.83:1 (min 4.5) table-head-foreground on table-head over card
 - PASS 14.62:1 (min 4.5) foreground on table-row-selected over card
 - PASS 3.43:1 (min 3) link-underline on background
+- PASS 13.67:1 (min 4.5) card-foreground on category-1
+- PASS 5.84:1 (min 4.5) muted-foreground on category-1
+- PASS 13.87:1 (min 4.5) card-foreground on category-2
+- PASS 5.93:1 (min 4.5) muted-foreground on category-2
+- PASS 13.42:1 (min 4.5) card-foreground on category-3
+- PASS 5.73:1 (min 4.5) muted-foreground on category-3
+- PASS 14.13:1 (min 4.5) card-foreground on category-4
+- PASS 6.03:1 (min 4.5) muted-foreground on category-4
+- PASS 14.41:1 (min 4.5) card-foreground on category-5
+- PASS 6.16:1 (min 4.5) muted-foreground on category-5
+- PASS 13.53:1 (min 4.5) card-foreground on category-6
+- PASS 5.78:1 (min 4.5) muted-foreground on category-6
 
 ## Gradients
 
